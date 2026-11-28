@@ -113,45 +113,83 @@ export async function getTagList(): Promise<Tag[]> {
 }
 
 export type Category = {
+	/** 完整路径，如 工作笔记/中科方德 */
 	name: string;
+	/** 末级名字，如 中科方德 */
+	label: string;
+	/** 层级，顶层为 0 */
+	depth: number;
+	/** 本文 + 所有子孙目录的文章数 */
 	count: number;
 	url: string;
 };
 
+/**
+ * 分类列表：支持 `工作笔记/中科方德/邮件系统` 这样的多级目录。
+ * 每个中间层级也会生成一个节点，计数按「本层 + 子孙层」累加。
+ */
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
-	const count: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
-		if (!post.data.category) {
-			const ucKey = i18n(I18nKey.uncategorized);
-			count[ucKey] = count[ucKey] ? count[ucKey] + 1 : 1;
-			return;
-		}
 
-		const categoryName =
+	const categoriesOf = (post: { data: { category: string | null } }) => {
+		const raw =
 			typeof post.data.category === "string"
 				? post.data.category.trim()
-				: String(post.data.category).trim();
+				: String(post.data.category ?? "").trim();
+		return raw
+			.split("/")
+			.map((s) => s.trim())
+			.filter(Boolean);
+	};
 
-		count[categoryName] = count[categoryName] ? count[categoryName] + 1 : 1;
+	const nodes = new Set<string>();
+	let uncategorized = 0;
+
+	for (const post of allBlogPosts) {
+		const parts = categoriesOf(post as { data: { category: string | null } });
+		if (parts.length === 0) {
+			uncategorized++;
+			continue;
+		}
+		for (let i = 1; i <= parts.length; i++) {
+			nodes.add(parts.slice(0, i).join("/"));
+		}
+	}
+
+	// 节点计数 = 自身 + 所有子孙
+	const postPaths = allBlogPosts.map((post) =>
+		categoriesOf(post as { data: { category: string | null } }).join("/"),
+	);
+	const countOf = (node: string) =>
+		postPaths.filter((p) => p === node || p.startsWith(`${node}/`)).length;
+
+	const ret: Category[] = [...nodes].map((name) => {
+		const parts = name.split("/");
+		return {
+			name,
+			label: parts[parts.length - 1],
+			depth: parts.length - 1,
+			count: countOf(name),
+			url: getCategoryUrl(name),
+		};
 	});
 
-	const lst = Object.keys(count).sort((a, b) => {
-		return (
-			count[b] - count[a] || a.toLowerCase().localeCompare(b.toLowerCase())
-		);
-	});
+	// 按路径排序：父目录一定排在子目录前面
+	ret.sort((a, b) => a.name.localeCompare(b.name, "zh"));
 
-	const ret: Category[] = [];
-	for (const c of lst) {
+	if (uncategorized > 0) {
+		const ucKey = i18n(I18nKey.uncategorized);
 		ret.push({
-			name: c,
-			count: count[c],
-			url: getCategoryUrl(c),
+			name: ucKey,
+			label: ucKey,
+			depth: 0,
+			count: uncategorized,
+			url: getCategoryUrl(ucKey),
 		});
 	}
+
 	return ret;
 }
 

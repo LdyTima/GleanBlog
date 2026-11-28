@@ -131,9 +131,12 @@ onMount(async () => {
 	}
 
 	if (categories.length > 0) {
-		filteredPosts = filteredPosts.filter(
-			(post) => post.data.category && categories.includes(post.data.category),
-		);
+		filteredPosts = filteredPosts.filter((post) => {
+			const c = post.data.category;
+			if (!c) return false;
+			// 多级目录：选父目录时把子目录的文章一起算进来
+			return categories.some((sel) => c === sel || c.startsWith(`${sel}/`));
+		});
 	}
 
 	if (uncategorized) {

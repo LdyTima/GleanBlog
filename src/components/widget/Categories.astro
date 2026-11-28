@@ -33,7 +33,7 @@ const isCollapsed = collapseThreshold
             badge={String(c.count)}
             label={`View all posts in the ${c.name.trim()} category`}
         >
-            {c.name.trim()}
+            {c.depth > 0 ? "└ " : ""}{c.label.trim()}
         </ButtonLink>
     )}
 </WidgetLayout>

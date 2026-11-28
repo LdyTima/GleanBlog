@@ -12,6 +12,8 @@ interface Props {
 const { currentPostCategory } = Astro.props as Props;
 
 const categories = await getCategoryList();
+// 多级目录下分类会很多，横条只放前两层，完整树在 /categories/
+const barCategories = categories.filter((cat) => cat.depth <= 1);
 const totalPosts = (await getSortedPostsList()).length;
 const homeUrl = url("/");
 const archiveUrl = url("/archive/");
@@ -48,7 +50,7 @@ const archiveUrl = url("/archive/");
       <div class="scroll-fade scroll-fade-left" aria-hidden="true"></div>
       <div class="category-scroll flex gap-2 overflow-x-auto">
         {
-          categories.map((cat) => (
+          barCategories.map((cat) => (
             <a
               href={cat.url}
               class="category-pill text-sm px-4 py-1.5 rounded-xl whitespace-nowrap

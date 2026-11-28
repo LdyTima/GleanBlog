@@ -75,7 +75,7 @@ const stats: SiteStat[] = [
 	{
 		icon: "material-symbols:folder-outline",
 		label: i18n(I18nKey.siteStatsCategoryCount),
-		value: categories.length,
+		value: categories.filter((c) => c.depth === 0).length,
 	},
 	{
 		icon: "material-symbols:label-outline",

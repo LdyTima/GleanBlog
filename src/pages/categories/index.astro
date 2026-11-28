@@ -6,7 +6,10 @@ import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getCategoryList } from "@/utils/content-utils";
 
 const categories = await getCategoryList();
-const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
+const totalPosts = categories
+	.filter((cat) => cat.depth === 0)
+	.reduce((sum, cat) => sum + cat.count, 0);
+const maxDepth = categories.reduce((m, c) => Math.max(m, c.depth), 0);
 ---
 
 <MainGridLayout title={i18n(I18nKey.categories)}>
@@ -17,38 +20,50 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
         </div>
         <p class="text-30 text-sm">
             {i18n(I18nKey.allCategories)} · {totalPosts} {i18n(I18nKey.postsCount)}
+            {maxDepth > 0 && <span class="ml-2 opacity-70">· 支持多级目录</span>}
         </p>
     </div>
 
-    <!-- 分类卡片列表 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+    <!-- 目录树：按层级缩进，父目录的计数包含所有子目录 -->
+    <div class="card-base p-3 mb-4">
         {
             categories.map((category, index) => (
                 <a
                     href={category.url}
-                    class="card-base p-6 flex items-center gap-4 group onload-animation"
-                    style={`animation-delay: calc(var(--content-delay) + ${index * 50}ms);`}
+                    class:list={[
+                        "group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors onload-animation",
+                        category.depth === 0
+                            ? "hover:bg-(--primary)/12"
+                            : "hover:bg-(--primary)/8",
+                    ]}
+                    style={`padding-left: ${0.75 + category.depth * 1.5}rem; animation-delay: calc(var(--content-delay) + ${index * 25}ms);`}
+                    title={category.name}
                 >
-                    <div class="shrink-0 w-14 h-14 rounded-full bg-(--primary)/10 group-hover:bg-(--primary)/20 flex items-center justify-center transition-colors">
-                        <Icon is:inline
-                            name="material-symbols:folder-open"
-                            class="text-3xl text-(--primary)"
-                        />
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <h2 class="text-lg font-bold text-90 truncate group-hover:text-(--primary) transition-colors" title={category.name}>
-                            {category.name}
-                        </h2>
-                        <p class="text-sm text-30 mt-1 group-hover:text-(--primary)/60 transition-colors">
-                            {category.count} {i18n(I18nKey.postsCount)}
-                        </p>
-                    </div>
-                    <div class="shrink-0">
-                        <Icon is:inline
-                            name="material-symbols:chevron-right-rounded"
-                            class="text-2xl text-30 group-hover:text-(--primary) transition-colors "
-                        />
-                    </div>
+                    <Icon
+                        is:inline
+                        name={
+                            category.depth === 0
+                                ? "material-symbols:folder-open"
+                                : "material-symbols:subdirectory-arrow-right"
+                        }
+                        class:list={[
+                            "shrink-0 text-(--primary) transition-colors",
+                            category.depth === 0 ? "text-2xl" : "text-lg opacity-70",
+                        ]}
+                    />
+                    <span
+                        class:list={[
+                            "truncate transition-colors group-hover:text-(--primary)",
+                            category.depth === 0
+                                ? "text-lg font-bold text-90"
+                                : "text-base text-75",
+                        ]}
+                    >
+                        {category.label}
+                    </span>
+                    <span class="shrink-0 ml-auto text-sm tabular-nums text-30 group-hover:text-(--primary)/70 transition-colors">
+                        {category.count}
+                    </span>
                 </a>
             ))
         }
