@@ -13,6 +13,7 @@ const categories = await getCategoryList();
 const topLevel = categories.filter((cat) => cat.depth === 0);
 const totalPosts = topLevel.reduce((sum, cat) => sum + cat.count, 0);
 
+// 不论叶子还是目录，点卡片一律进入该分类自己的页面（叶子页里再提供「浏览文章」入口）
 const hasChildren = (name: string) => categories.some((c) => c.name.startsWith(`${name}/`));
 const drillHref = (name: string) =>
 	url(`/categories/${name.split("/").map(encodeURIComponent).join("/")}/`);
@@ -41,7 +42,7 @@ const drillHref = (name: string) =>
                     name={category.name}
                     label={category.label}
                     count={category.count}
-                    href={hasChildren(category.name) ? drillHref(category.name) : category.url}
+                    href={drillHref(category.name)}
                     isFolder={hasChildren(category.name)}
                     index={index}
                 />

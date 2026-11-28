@@ -112,11 +112,7 @@ const crumbs = segments.map((seg, i) => ({
                     name={child.name}
                     label={child.label}
                     count={child.count}
-                    href={
-                        categories.some((c) => c.name.startsWith(`${child.name}/`))
-                            ? drillHref(child.name)
-                            : child.url
-                    }
+                    href={drillHref(child.name)}
                     isFolder={categories.some((c) => c.name.startsWith(`${child.name}/`))}
                     index={index}
                 />

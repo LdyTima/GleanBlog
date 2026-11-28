@@ -83,6 +83,16 @@ function formatFilterValues(filter: ActiveFilter) {
 	return filter.values.map((value) => `${prefix}${value}`).join(" / ");
 }
 
+/** 分类在分类树里对应的页面地址（分类页路由全部小写，与 url() 行为一致） */
+function categoryPageHref(name: string) {
+	const path = name
+		.toLowerCase()
+		.split("/")
+		.map((seg) => encodeURIComponent(seg.trim()))
+		.join("/");
+	return `/categories/${path}/`;
+}
+
 function resolvePrimaryFilter(filters: ActiveFilter[]) {
 	return (
 		filters.find((filter) => filter.labelKey === I18nKey.tags) ??
@@ -207,7 +217,13 @@ onMount(async () => {
 					<a href={primaryFilter.labelKey === I18nKey.categories ? '/categories/' : '/tags/'}
 					   class="text-50 hover:text-(--primary) transition-colors">{i18n(primaryFilter.labelKey)}</a>
 					<span class="mx-2 text-30">/</span>
-					<span class="font-semibold text-(--primary)">{formatFilterValues(primaryFilter)}</span>
+					{#if primaryFilter.labelKey === I18nKey.categories && categories.length === 1}
+						<!-- 分类可点击回到分类树里对应的那一层，方便逐级返回 -->
+						<a href={categoryPageHref(categories[0])} data-no-swup
+						   class="font-semibold text-(--primary) hover:underline">{formatFilterValues(primaryFilter)}</a>
+					{:else}
+						<span class="font-semibold text-(--primary)">{formatFilterValues(primaryFilter)}</span>
+					{/if}
 					{#if secondaryFilters.length > 0}
 						<span class="ml-2 text-50">· {formatFilterSummary(secondaryFilters)}</span>
 					{/if}
