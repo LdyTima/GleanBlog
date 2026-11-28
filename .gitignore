@@ -83,4 +83,3 @@ public/content-images/
 
 # 本地项目展示（内容与封面都在本地管理，不进仓库）
 src/content/projects/
-public/projects/
