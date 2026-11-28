@@ -1,0 +1,142 @@
+---
+import { Icon } from "astro-icon/components";
+import CategoryFolderCard from "@/components/pages/categories/CategoryFolderCard.astro";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { getCategoryList, getSortedPostsList } from "@/utils/content-utils";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { getPostUrlBySlug, url } from "@/utils/url-utils";
+
+export async function getStaticPaths() {
+	const categories = await getCategoryList();
+	const uncategorized = i18n(I18nKey.uncategorized);
+	// 每一层目录都要有自己的页面（顶层目录在 /categories/ 里已被链接），
+	// 但「未分类」是虚拟节点，没有下级目录，不单独建页。
+	return categories
+		.filter((cat) => cat.name !== uncategorized)
+		.map((category) => ({
+			params: { path: category.name },
+			props: { categoryName: category.name },
+		}));
+}
+
+interface Props {
+	categoryName: string;
+}
+
+const { categoryName } = Astro.props;
+const categories = await getCategoryList();
+
+const current = categories.find((c) => c.name === categoryName);
+const count = current?.count ?? 0;
+
+const segments = categoryName.split("/");
+const children = categories.filter((c) => {
+	const parts = c.name.split("/");
+	parts.pop();
+	return parts.join("/") === categoryName;
+});
+const hasChildren = children.length > 0;
+
+const drillHref = (name: string) =>
+	url(`/categories/${name.split("/").map(encodeURIComponent).join("/")}/`);
+
+// 面包屑：全部分类 / a / b / c
+// 本目录「直属」文章（不含子目录）
+const allPosts = await getSortedPostsList();
+const directPosts = allPosts.filter((post) => (post.data.category ?? "") === categoryName);
+
+const crumbs = segments.map((seg, i) => ({
+	label: seg,
+	href: url(`/categories/${segments.slice(0, i + 1).map(encodeURIComponent).join("/")}/`),
+}));
+---
+
+<MainGridLayout title={segments[segments.length - 1]}>
+    <!-- 面包屑 + 标题 -->
+    <div class="card-base px-8 py-6 mb-4">
+        <nav class="flex flex-wrap items-center gap-1.5 text-sm mb-3" aria-label="面包屑">
+            <a
+                href={url("/categories/")}
+                class="flex items-center gap-1 text-30 hover:text-(--primary) transition-colors"
+            >
+                <Icon is:inline name="material-symbols:folder-open" class="text-base" />
+                {i18n(I18nKey.categories)}
+            </a>
+            {crumbs.map((crumb) => (
+                <>
+                    <Icon is:inline name="material-symbols:chevron-right-rounded" class="text-base text-30" />
+                    <a
+                        href={crumb.href}
+                        class="text-60 hover:text-(--primary) transition-colors truncate max-w-40"
+                    >
+                        {crumb.label}
+                    </a>
+                </>
+            ))}
+        </nav>
+        <div class="text-2xl font-bold text-(--primary) mb-2">
+            {segments[segments.length - 1]}
+        </div>
+        <p class="text-30 text-sm">
+            {count} {i18n(I18nKey.postsCount)}
+        </p>
+    </div>
+
+    <!-- 子目录 -->
+    {hasChildren && (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+            {children.map((child, index) => (
+                <CategoryFolderCard
+                    name={child.name}
+                    label={child.label}
+                    count={child.count}
+                    href={
+                        categories.some((c) => c.name.startsWith(`${child.name}/`))
+                            ? drillHref(child.name)
+                            : child.url
+                    }
+                    isFolder={categories.some((c) => c.name.startsWith(`${child.name}/`))}
+                    index={index}
+                />
+            ))}
+        </div>
+    )}
+
+    <!-- 本目录直属文章 -->
+    {directPosts.length > 0 && (
+        <div class="card-base p-3 mb-4">
+            {directPosts.map((post) => (
+                <a
+                    href={getPostUrlBySlug(post.id)}
+                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-(--primary)/10"
+                >
+                    <Icon is:inline name="material-symbols:article-outline" class="text-lg shrink-0 text-(--primary)" />
+                    <span class="flex-1 min-w-0 truncate text-90 group-hover:text-(--primary) transition-colors">
+                        {post.data.title}
+                    </span>
+                    <span class="shrink-0 text-xs tabular-nums text-30">
+                        {formatDateToYYYYMMDD(post.data.published)}
+                    </span>
+                </a>
+            ))}
+        </div>
+    )}
+
+    <!-- 本分类下的文章入口（叶子目录或同时有文章时都能用） -->
+    <div class="card-base px-8 py-6 mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="min-w-0">
+            <div class="font-bold text-90 mb-1">查看本分类下的文章</div>
+            <p class="text-sm text-30">共 {count} 篇，包含所有子目录</p>
+        </div>
+        <a
+            href={current?.url ?? url("/archive/")}
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-(--primary)/10 text-(--primary) font-medium hover:bg-(--primary)/20 transition-colors"
+        >
+            <Icon is:inline name="material-symbols:article" class="text-lg" />
+            浏览文章
+            <Icon is:inline name="material-symbols:arrow-forward-rounded" class="text-lg" />
+        </a>
+    </div>
+</MainGridLayout>

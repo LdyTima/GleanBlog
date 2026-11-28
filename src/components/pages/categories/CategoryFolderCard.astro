@@ -1,0 +1,53 @@
+---
+import { Icon } from "astro-icon/components";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+
+interface Props {
+	/** 完整分类路径，如 工作笔记/中科方德 */
+	name: string;
+	/** 本层显示的名字 */
+	label: string;
+	/** 文章数（含子目录） */
+	count: number;
+	/** 跳转地址：有子目录时进入下一层，没有则跳到归档筛选 */
+	href: string;
+	/** 是否是可继续深入的目录（决定图标与角标） */
+	isFolder: boolean;
+	/** 入场动画序号 */
+	index?: number;
+}
+
+const { name, label, count, href, isFolder, index = 0 } = Astro.props;
+---
+
+<a
+	href={href}
+	class="card-base p-6 flex items-center gap-4 group onload-animation"
+	style={`animation-delay: calc(var(--content-delay) + ${index * 50}ms);`}
+	title={name}
+>
+	<div class="shrink-0 w-14 h-14 rounded-full bg-(--primary)/10 group-hover:bg-(--primary)/20 flex items-center justify-center transition-colors">
+		<Icon
+			is:inline
+			name={isFolder ? "material-symbols:folder-open" : "material-symbols:folder-outline"}
+			class="text-3xl text-(--primary)"
+		/>
+	</div>
+	<div class="flex-1 min-w-0">
+		<h2 class="text-lg font-bold text-90 truncate group-hover:text-(--primary) transition-colors">
+			{label}
+		</h2>
+		<p class="text-sm text-30 mt-1 group-hover:text-(--primary)/60 transition-colors">
+			{count} {i18n(I18nKey.postsCount)}
+			{isFolder && <span class="ml-1 opacity-70">· 进入</span>}
+		</p>
+	</div>
+	<div class="shrink-0">
+		<Icon
+			is:inline
+			name="material-symbols:chevron-right-rounded"
+			class="text-2xl text-30 group-hover:text-(--primary) transition-colors"
+		/>
+	</div>
+</a>
