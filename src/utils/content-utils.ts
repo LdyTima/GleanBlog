@@ -3,11 +3,43 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 
+/**
+ * 分类 = 文章所在目录。
+ * 例如 id 为 `工作笔记/中科方德/邮件系统/Minio部署`，分类就是 `工作笔记/中科方德/邮件系统`。
+ * 这样在本地随意移动目录，站点分类会自动跟着变，不必维护 frontmatter。
+ */
+export function deriveCategoryFromId(id: string): string {
+	const parts = String(id || "")
+		.replace(/\\/g, "/")
+		.replace(/\.(md|mdx)$/i, "")
+		.split("/")
+		.filter(Boolean);
+	parts.pop(); // 去掉文件名，剩下的就是目录
+	return parts.join("/");
+}
+
+/**
+ * 给文章注入「由目录推导的分类」。
+ * - 放在子目录里的文章：始终以目录为准（覆盖 frontmatter 的 category）
+ * - 直接放在 posts 根目录的文章：保留 frontmatter 里手写的 category
+ */
+function withPathCategory(
+	entries: CollectionEntry<"posts">[],
+): CollectionEntry<"posts">[] {
+	return entries.map((entry) => {
+		const derived = deriveCategoryFromId(entry.id);
+		if (!derived) return entry;
+		return { ...entry, data: { ...entry.data, category: derived } };
+	});
+}
+
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = withPathCategory(
+		await getCollection("posts", ({ data }) => {
+			return import.meta.env.PROD ? data.draft !== true : true;
+		}),
+	);
 
 	const sorted = allBlogPosts.sort((a, b) => {
 		// 首先按置顶状态排序，置顶文章在前
@@ -92,9 +124,11 @@ export type Tag = {
 };
 
 export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = withPathCategory(
+		await getCollection<"posts">("posts", ({ data }) => {
+			return import.meta.env.PROD ? data.draft !== true : true;
+		}),
+	);
 
 	const countMap: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
@@ -129,9 +163,11 @@ export type Category = {
  * 每个中间层级也会生成一个节点，计数按「本层 + 子孙层」累加。
  */
 export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = withPathCategory(
+		await getCollection<"posts">("posts", ({ data }) => {
+			return import.meta.env.PROD ? data.draft !== true : true;
+		}),
+	);
 
 	const categoriesOf = (post: { data: { category: string | null } }) => {
 		const raw =
@@ -233,9 +269,11 @@ export async function getRelatedPosts(
 	currentPost: CollectionEntry<"posts">,
 	maxCount = 5,
 ): Promise<PostForList[]> {
-	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allPosts = withPathCategory(
+		await getCollection<"posts">("posts", ({ data }) => {
+			return import.meta.env.PROD ? data.draft !== true : true;
+		}),
+	);
 
 	// 排除自身和加密文章
 	const candidates = allPosts.filter(
