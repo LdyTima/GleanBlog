@@ -1350,8 +1350,8 @@ html[data-national-day-theme="false"] .home-wallpaper-card__subtitle {
 .home-wallpaper-sticker--deepseek-whale-maid {
 	--home-wallpaper-sticker-delay: 520ms;
 	--home-wallpaper-sticker-rotation: -3deg;
-	top: 24%;
-	left: 2%;
+	top: 80%;
+	left: 20%;
 	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
@@ -1359,45 +1359,45 @@ html[data-national-day-theme="false"] .home-wallpaper-card__subtitle {
 .home-wallpaper-sticker--claude-orange-lady {
 	--home-wallpaper-sticker-delay: 580ms;
 	--home-wallpaper-sticker-rotation: 4deg;
-	top: 48%;
-	left: 19%;
-	width: min(92px, 4.8vw, 10.1vh);
+	top: 80%;
+	left: 30%;
+	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
 
 .home-wallpaper-sticker--gemini-cat-girl {
 	--home-wallpaper-sticker-delay: 640ms;
 	--home-wallpaper-sticker-rotation: -5deg;
-	top: 72%;
-	left: 3%;
-	width: min(98px, 5.1vw, 10.7vh);
+	top: 80%;
+	left: 40%;
+	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
 
 .home-wallpaper-sticker--gpt-white-dragon {
 	--home-wallpaper-sticker-delay: 700ms;
 	--home-wallpaper-sticker-rotation: 3deg;
-	top: 22%;
-	right: 3%;
-	width: min(100px, 5.2vw, 11vh);
+	top: 80%;
+	right: 20%;
+	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
 
 .home-wallpaper-sticker--grok-goth-blonde {
 	--home-wallpaper-sticker-delay: 760ms;
 	--home-wallpaper-sticker-rotation: -4deg;
-	top: 47%;
-	right: 19%;
-	width: min(90px, 4.7vw, 9.9vh);
+	top: 80%;
+	right: 30%;
+	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
 
 .home-wallpaper-sticker--qwen-blue-lady {
 	--home-wallpaper-sticker-delay: 820ms;
 	--home-wallpaper-sticker-rotation: 5deg;
-	top: 71%;
-	right: 4%;
-	width: min(96px, 5vw, 10.5vh);
+	top: 80%;
+	right: 40%;
+	width: min(104px, 5.4vw, 11.4vh);
 	transform: rotate(var(--home-wallpaper-sticker-rotation));
 }
 

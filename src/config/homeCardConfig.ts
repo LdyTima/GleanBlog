@@ -18,8 +18,10 @@ export const homeCardConfig: HomeCardConfig = {
 		// { label: "关于", href: "/about/" },
 	],
 	showRss: false,
-	// 壁纸上那张倾斜的「欢迎访问」便签贴纸
-	showWelcomeNote: false,
+	// 壁纸上那张倾斜的便签贴纸
+	showWelcomeNote: true,
+	// 便签上的字
+	welcomeNote: "来都来了，随便逛逛",
 	// 首页壁纸上的角色贴纸（public/images/home-stickers 下指定的 6 张：左 3 右 3）
 	showStickers: true,
 };

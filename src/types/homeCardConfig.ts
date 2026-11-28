@@ -17,6 +17,8 @@ export type HomeCardConfig = {
 	showRss: boolean;
 	/** 是否显示壁纸上那张「欢迎访问」便签贴纸（默认关闭） */
 	showWelcomeNote: boolean;
+	/** 便签上写的文字，可自由改 */
+	welcomeNote?: string;
 	/** 是否显示首页壁纸上的装饰贴纸与金色挂件（public/images/home-stickers，默认关闭） */
 	showStickers: boolean;
 };

@@ -144,7 +144,7 @@ const mobileStickerKeys = ["claude-orange-lady", "grok-goth-blonde"];
 				class="home-wallpaper-sticker home-wallpaper-sticker--note home-wallpaper-sticker--fixed"
 				style="inset: 60.079825% auto auto 60.952083%;"
 			>
-				<span>欢迎访问</span>
+				<span>{homeCardConfig.welcomeNote ?? "欢迎访问"}</span>
 			</div>
 		)}
 	</div>
@@ -196,6 +196,7 @@ const mobileStickerKeys = ["claude-orange-lady", "grok-goth-blonde"];
 					speed={120}
 					deleteSpeed={60}
 					pauseTime={3200}
+					loop={true}
 				/>
 			</p>
 			<p class="home-wallpaper-card__subtitle home-wallpaper-card__subtitle--national-day">

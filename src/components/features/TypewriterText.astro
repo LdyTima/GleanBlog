@@ -5,6 +5,8 @@ export interface Props {
 	deleteSpeed?: number;
 	pauseTime?: number;
 	class?: string;
+	/** 只有一条文本时也循环「打出来 → 删掉 → 再打」 */
+	loop?: boolean;
 }
 
 const {
@@ -13,6 +15,7 @@ const {
 	deleteSpeed = 50,
 	pauseTime = 2000,
 	class: className = "",
+	loop = false,
 } = Astro.props;
 const textData = Array.isArray(text) ? JSON.stringify(text) : text;
 ---
@@ -22,7 +25,8 @@ const textData = Array.isArray(text) ? JSON.stringify(text) : text;
   data-text={textData}
   data-speed={speed}
   data-delete-speed={deleteSpeed}
-  data-pause-time={pauseTime}></span>
+  data-pause-time={pauseTime}
+  data-loop={loop ? "true" : undefined}></span>
 
 <script>
   class TypewriterEffect {
@@ -40,12 +44,14 @@ const textData = Array.isArray(text) ? JSON.stringify(text) : text;
     private frameDuration = 0;
     private frameCharacters: string[] = [];
     private readonly useFrameTyping: boolean;
+    private readonly loop: boolean;
     private readonly signature: string;
     private hasStarted = false;
 
     constructor(element: HTMLElement, autoStart = true) {
       this.element = element;
       this.useFrameTyping = element.classList.contains("banner-post-ai-summary__typewriter");
+      this.loop = element.dataset.loop === "true";
       this.signature = getTypewriterSignature(element);
       const textData = element.dataset.text || "";
 
@@ -168,15 +174,15 @@ const textData = Array.isArray(text) ? JSON.stringify(text) : text;
 
           this.timeoutId = window.setTimeout(() => this.type(), this.speed);
         } else {
-          // 打字完成，暂停后开始删除（如果有多条文本）
-          if (this.texts.length > 1) {
+          // 打字完成：多条文本轮播，或显式开启 loop 时，暂停后删掉重打
+          if (this.texts.length > 1 || this.loop) {
             this.isDeleting = true;
             this.timeoutId = window.setTimeout(
               () => this.type(),
               this.pauseTime
             );
           }
-          // 如果只有一条文本，保持显示不删除
+          // 否则保持显示不删除
         }
       }
     }
