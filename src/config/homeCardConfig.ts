@@ -20,6 +20,6 @@ export const homeCardConfig: HomeCardConfig = {
 	showRss: false,
 	// 壁纸上那张倾斜的「欢迎访问」便签贴纸
 	showWelcomeNote: false,
-	// 首页壁纸上的所有装饰贴纸（public/images/home-stickers 下的角色图与金色挂件）
-	showStickers: false,
+	// 首页壁纸上的角色贴纸（public/images/home-stickers 下指定的 6 张：左 3 右 3）
+	showStickers: true,
 };

@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
+import TypewriterText from "@/components/features/TypewriterText.astro";
 import { homeCardConfig, profileConfig, siteConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
@@ -12,23 +13,12 @@ const quickLinks = homeCardConfig.quickLinks.map((link) => ({
 	href: /^https?:\/\//.test(link.href) ? link.href : url(link.href),
 }));
 
-const cardOrnaments = [
-	{
-		key: "dove",
-		src: url("/images/home-stickers/golden-dove.png"),
-		initialStyle: "left: 14.3103%; top: -62.2141%; right: auto; bottom: auto;",
-	},
-	{
-		key: "cloud",
-		src: url("/images/home-stickers/golden-cloud.png"),
-		initialStyle: "left: 58.2759%; top: 5.8809%; right: auto; bottom: auto;",
-	},
-	{
-		key: "cloud-stream",
-		src: url("/images/home-stickers/golden-cloud-stream.png"),
-		initialStyle: "left: -10.8621%; top: 65.6188%; right: auto; bottom: auto;",
-	},
-];
+// 卡片角的装饰（金鸽/金云）已关闭，只保留下方 6 个角色贴纸
+const cardOrnaments: {
+	key: string;
+	src: string;
+	initialStyle: string;
+}[] = [];
 
 const socialLinks = [
 	...profileConfig.links,
@@ -44,78 +34,49 @@ const socialLinks = [
 		: []),
 ];
 
-const stickerImages = [
+// 首页只放这 6 个角色贴纸：左侧 3 个、右侧 3 个
+const stickerImages: {
+	key: string;
+	src: string;
+	initialStyle: string;
+	mobileStyle?: string;
+	mobileAnchor?: string;
+	defaultStyle?: string;
+	nationalDayStyle?: string;
+}[] = [
+	// —— 左侧 ——
 	{
-		key: "quote",
-		src: url("/images/home-stickers/claudecode.webp"),
+		key: "deepseek-whale-maid",
+		src: url("/images/home-stickers/deepseek-whale-maid.webp"),
+		initialStyle: "inset: 8% auto auto 0%;",
 	},
 	{
-		key: "anniversary-77",
-		src: url("/images/home-stickers/anniversary-77.webp"),
-		initialStyle: "inset: 23.4649% auto auto 29.8958%;",
-		nationalDayStyle: "inset: 23.4649% auto auto 29.8958%;",
-		mobileAnchor: "home-wallpaper-card",
+		key: "claude-orange-lady",
+		src: url("/images/home-stickers/claude-orange-lady.webp"),
+		initialStyle: "inset: 38% auto auto 4%;",
+		mobileStyle: "inset: auto auto 6% 6%;",
 	},
 	{
-		key: "coder",
-		src: url("/monthly-2026-08/loading-girl.webp"),
-		initialStyle: "inset: 83.320066% auto auto 18.718750%;",
-		mobileStyle: "inset: auto auto 3% 29.5%;",
+		key: "gemini-cat-girl",
+		src: url("/images/home-stickers/gemini-cat-girl.webp"),
+		initialStyle: "inset: 68% auto auto -1%;",
+	},
+	// —— 右侧 ——
+	{
+		key: "gpt-white-dragon",
+		src: url("/images/home-stickers/gpt-white-dragon.webp"),
+		initialStyle: "inset: 6% auto auto 87%;",
 	},
 	{
-		key: "blonde",
-		src: url("/images/home-stickers/blonde-idol.webp"),
-		initialStyle: "inset: 42.073794% auto auto 56.985938%;",
-		defaultStyle: "inset: 42.073794% auto auto 56.985938%;",
-		nationalDayStyle: "inset: 42.1053% auto auto 59.4271%;",
-		mobileStyle: "inset: auto auto 3% 55.5%;",
+		key: "grok-goth-blonde",
+		src: url("/images/home-stickers/grok-goth-blonde.webp"),
+		initialStyle: "inset: 36% auto auto 92%;",
+		mobileStyle: "inset: auto auto 6% 82%;",
 	},
 	{
-		key: "dark",
-		src: url("/images/home-stickers/dark-haired-girl.webp"),
-		initialStyle: "inset: 36.321820% auto auto 36.997969%;",
-	},
-	{
-		key: "pink-bows",
-		src: url("/images/home-stickers/pink-bows.webp"),
-		initialStyle: "inset: 85.879934% auto auto 67.690625%;",
-	},
-	{
-		key: "aqua-singer",
-		src: url("/images/home-stickers/aqua-singer.webp"),
-		initialStyle: "inset: 85.100877% auto auto 60.510937%;",
-	},
-	{
-		key: "blue-witch",
-		src: url("/images/home-stickers/blue-witch.webp"),
-		initialStyle: "inset: 84.791667% auto auto 28.275156%;",
-		mobileStyle: "inset: auto auto 3% 4.5%;",
-	},
-	{
-		key: "white-haired-reader",
-		src: url("/images/home-stickers/white-haired-reader.webp"),
-		initialStyle: "inset: 85.243092% auto auto 34.902135%;",
-	},
-	{
-		key: "brown-lightning",
-		src: url("/images/home-stickers/brown-lightning.webp"),
-		initialStyle: "inset: 84.653289% auto auto 74.681250%;",
-		mobileStyle: "inset: auto auto 3% 80.5%;",
-	},
-	{
-		key: "pink-cat",
-		src: url("/images/home-stickers/pink-cat.webp"),
-		initialStyle: "inset: 86.495175% auto auto 81.020312%;",
-	},
-	{
-		key: "bamboo-girl",
-		src: url("/images/home-stickers/bamboo-girl.webp"),
-		initialStyle: "inset: 86.281360% auto auto 53.490625%;",
-	},
-	{
-		key: "pink-uniform",
-		src: url("/images/home-stickers/pink-uniform.webp"),
-		initialStyle: "inset: 86.343640% auto auto 41.756979%;",
+		key: "qwen-blue-lady",
+		src: url("/images/home-stickers/qwen-blue-lady.webp"),
+		initialStyle: "inset: 66% auto auto 86%;",
 	},
 ];
 
@@ -153,19 +114,9 @@ const optimizedStickers = homeCardConfig.showStickers
 		)
 	: [];
 
-const quoteSticker = optimizedStickers.find(
-	(sticker) => sticker.key === "quote",
-);
-const floatingStickerImages = optimizedStickers.filter(
-	(sticker) => sticker.key !== "quote",
-);
-const mobileStickerKeys = [
-	"coder",
-	"blonde",
-	"brown-lightning",
-	"blue-witch",
-	"anniversary-77",
-];
+const floatingStickerImages = optimizedStickers;
+// 移动端只保留一对（左一右一），避免小屏挤满
+const mobileStickerKeys = ["claude-orange-lady", "grok-goth-blonde"];
 ---
 
 <div class="home-wallpaper-decor" data-home-wallpaper-decor>
@@ -191,10 +142,7 @@ const mobileStickerKeys = [
 						<source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
 					)}
 				<img
-					src={sticker.key === "anniversary-77" ? undefined : sticker.src}
-					data-national-day-src={
-						sticker.key === "anniversary-77" ? sticker.src : undefined
-					}
+					src={sticker.src}
 					alt=""
 					width={sticker.width}
 					height={sticker.height}
@@ -248,19 +196,6 @@ const mobileStickerKeys = [
 					loading="eager"
 					fetchpriority="high"
 				/>
-				{homeCardConfig.showStickers && quoteSticker && (
-					<img
-						class="home-wallpaper-card__avatar-sticker"
-						src={quoteSticker.src}
-						alt=""
-						aria-hidden="true"
-						draggable="false"
-						style="width: min(78px, 18vw) !important; height: auto !important; max-width: none !important; max-height: none !important; object-fit: contain !important; object-position: center !important; transform: translate(-7.030914px, -3.092804px);"
-						loading="eager"
-						decoding="async"
-						referrerpolicy="no-referrer"
-					/>
-				)}
 			</div>
 
 			<p class="home-wallpaper-card__identity">
@@ -272,7 +207,13 @@ const mobileStickerKeys = [
 				<span class="home-wallpaper-card__motion-text">盛世华诞 与你同庆</span>
 			</p>
 			<p class="home-wallpaper-card__subtitle home-wallpaper-card__subtitle--default">
-				<span class="home-wallpaper-card__motion-text">{siteConfig.subtitle}</span>
+				<TypewriterText
+					class="home-wallpaper-card__typed"
+					text={siteConfig.subtitle}
+					speed={120}
+					deleteSpeed={60}
+					pauseTime={3200}
+				/>
 			</p>
 			<p class="home-wallpaper-card__subtitle home-wallpaper-card__subtitle--national-day">
 				<span class="home-wallpaper-card__motion-text">山河锦绣，万家灯火，愿以热爱守护这盛世中华</span>
