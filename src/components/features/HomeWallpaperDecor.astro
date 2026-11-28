@@ -34,50 +34,33 @@ const socialLinks = [
 		: []),
 ];
 
-// 首页只放这 6 个角色贴纸：左侧 3 个、右侧 3 个
+// 尺寸与定位全部交给 CSS（src/styles/home-wallpaper-decor.css 里的 --<key> 规则），
+// 与 rainzt.cn 一致：width: min(Npx, Nvw, Nvh)，避免贴纸按原始像素铺开。
 const stickerImages: {
 	key: string;
 	src: string;
-	initialStyle: string;
 	mobileStyle?: string;
 	mobileAnchor?: string;
 	defaultStyle?: string;
 	nationalDayStyle?: string;
+	initialStyle?: string;
 }[] = [
-	// —— 左侧 ——
-	{
-		key: "deepseek-whale-maid",
-		src: url("/images/home-stickers/deepseek-whale-maid.webp"),
-		initialStyle: "inset: 8% auto auto 0%;",
-	},
+	// —— 左侧 3 个 ——
+	{ key: "deepseek-whale-maid", src: url("/images/home-stickers/deepseek-whale-maid.webp") },
 	{
 		key: "claude-orange-lady",
 		src: url("/images/home-stickers/claude-orange-lady.webp"),
-		initialStyle: "inset: 38% auto auto 4%;",
-		mobileStyle: "inset: auto auto 6% 6%;",
+		mobileStyle: "inset: auto auto 4% 4%;",
 	},
-	{
-		key: "gemini-cat-girl",
-		src: url("/images/home-stickers/gemini-cat-girl.webp"),
-		initialStyle: "inset: 68% auto auto -1%;",
-	},
-	// —— 右侧 ——
-	{
-		key: "gpt-white-dragon",
-		src: url("/images/home-stickers/gpt-white-dragon.webp"),
-		initialStyle: "inset: 6% auto auto 87%;",
-	},
+	{ key: "gemini-cat-girl", src: url("/images/home-stickers/gemini-cat-girl.webp") },
+	// —— 右侧 3 个 ——
+	{ key: "gpt-white-dragon", src: url("/images/home-stickers/gpt-white-dragon.webp") },
 	{
 		key: "grok-goth-blonde",
 		src: url("/images/home-stickers/grok-goth-blonde.webp"),
-		initialStyle: "inset: 36% auto auto 92%;",
-		mobileStyle: "inset: auto auto 6% 82%;",
+		mobileStyle: "inset: auto auto 4% 82%;",
 	},
-	{
-		key: "qwen-blue-lady",
-		src: url("/images/home-stickers/qwen-blue-lady.webp"),
-		initialStyle: "inset: 66% auto auto 86%;",
-	},
+	{ key: "qwen-blue-lady", src: url("/images/home-stickers/qwen-blue-lady.webp") },
 ];
 
 // Keep the original assets, but ship a 360px rendition for these small stickers.

@@ -1343,3 +1343,71 @@ html[data-national-day-theme="false"] .home-wallpaper-card__subtitle {
 		margin-top: 0.6rem;
 	}
 }
+
+/* ===== 首页 6 个角色贴纸：尺寸/位置参照 rainzt.cn =====
+   左 3 个（left: 2% / 19% / 3%），右 3 个（right: 3% / 19% / 4%），
+   宽度统一 min(Npx, Nvw, Nvh)，保证在 1080p~4K 与窄屏下都是同一个视觉比例。 */
+.home-wallpaper-sticker--deepseek-whale-maid {
+	--home-wallpaper-sticker-delay: 520ms;
+	--home-wallpaper-sticker-rotation: -3deg;
+	top: 24%;
+	left: 2%;
+	width: min(104px, 5.4vw, 11.4vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+.home-wallpaper-sticker--claude-orange-lady {
+	--home-wallpaper-sticker-delay: 580ms;
+	--home-wallpaper-sticker-rotation: 4deg;
+	top: 48%;
+	left: 19%;
+	width: min(92px, 4.8vw, 10.1vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+.home-wallpaper-sticker--gemini-cat-girl {
+	--home-wallpaper-sticker-delay: 640ms;
+	--home-wallpaper-sticker-rotation: -5deg;
+	top: 72%;
+	left: 3%;
+	width: min(98px, 5.1vw, 10.7vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+.home-wallpaper-sticker--gpt-white-dragon {
+	--home-wallpaper-sticker-delay: 700ms;
+	--home-wallpaper-sticker-rotation: 3deg;
+	top: 22%;
+	right: 3%;
+	width: min(100px, 5.2vw, 11vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+.home-wallpaper-sticker--grok-goth-blonde {
+	--home-wallpaper-sticker-delay: 760ms;
+	--home-wallpaper-sticker-rotation: -4deg;
+	top: 47%;
+	right: 19%;
+	width: min(90px, 4.7vw, 9.9vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+.home-wallpaper-sticker--qwen-blue-lady {
+	--home-wallpaper-sticker-delay: 820ms;
+	--home-wallpaper-sticker-rotation: 5deg;
+	top: 71%;
+	right: 4%;
+	width: min(96px, 5vw, 10.5vh);
+	transform: rotate(var(--home-wallpaper-sticker-rotation));
+}
+
+/* 这几张是竖版角色图，放开 104px 高度上限，按宽度等比缩放 */
+.home-wallpaper-sticker--deepseek-whale-maid img,
+.home-wallpaper-sticker--claude-orange-lady img,
+.home-wallpaper-sticker--gemini-cat-girl img,
+.home-wallpaper-sticker--gpt-white-dragon img,
+.home-wallpaper-sticker--grok-goth-blonde img,
+.home-wallpaper-sticker--qwen-blue-lady img {
+	max-height: none;
+	object-fit: contain;
+}
