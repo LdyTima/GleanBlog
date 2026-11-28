@@ -407,4 +407,8 @@ export const zh_TW: Translation = {
 	[Key.videoPrev]: "上一個影片",
 	[Key.videoNext]: "下一個影片",
 	[Key.videoLoadError]: "影片載入失敗",
+
+	[Key.autoplaySettings]: "自動播放",
+	[Key.autoplayVideo]: "自動播放背景影片",
+	[Key.autoplayMusic]: "自動播放音樂",
 };

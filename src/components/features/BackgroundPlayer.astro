@@ -210,16 +210,30 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 			if (nextBtn) nextBtn.style.display = "none";
 		}
 
-		// 进入站点自动播放背景视频（每个会话只自动开始一次，避免 Swup 切页反复触发）
-		if (autoPlay) {
-			var AUTO_KEY = "bg-player-autostarted";
-			if (!sessionStorage.getItem(AUTO_KEY)) {
-				sessionStorage.setItem(AUTO_KEY, "1");
-				setTimeout(function () {
-					if (!isPlaying && video.readyState >= 0) toggle();
-				}, 600);
-			}
+		// ── 自动播放偏好（外观设置 → 偏好）─────────────────────
+		function prefAutoplayVideo() {
+			var v = null;
+			try { v = localStorage.getItem("autoplayBackgroundVideo"); } catch (e) { v = null; }
+			if (v === null) return autoPlay === true; // 没设置过就用配置默认值
+			return v === "1";
 		}
+
+		function applyVideoPref(shouldPlay) {
+			if (shouldPlay && !isPlaying) toggle();
+			else if (!shouldPlay && isPlaying) toggle();
+		}
+
+		// 页面加载后自动开播（刷新会重新触发，Swup 切页靠 window 标记防重入）
+		if (prefAutoplayVideo() && !window.__bgAutoplayStarted) {
+			window.__bgAutoplayStarted = true;
+			setTimeout(function () { applyVideoPref(true); }, 600);
+		}
+
+		// 设置面板切换时即时生效
+		window.addEventListener("autoplay-pref-change", function (e) {
+			if (!e.detail) return;
+			applyVideoPref(!!e.detail.video);
+		});
 
 		function cleanup() {
 			// 视频仍在播放时保留属性，供 Navbar 同步按钮状态

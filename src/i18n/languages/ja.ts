@@ -415,4 +415,8 @@ export const ja: Translation = {
 	[Key.videoPrev]: "前の動画",
 	[Key.videoNext]: "次の動画",
 	[Key.videoLoadError]: "動画の読み込みに失敗しました",
+
+	[Key.autoplaySettings]: "自動再生",
+	[Key.autoplayVideo]: "背景動画を自動再生",
+	[Key.autoplayMusic]: "音楽を自動再生",
 };

@@ -402,6 +402,11 @@ enum I18nKey {
 	videoPrev = "videoPrev",
 	videoNext = "videoNext",
 	videoLoadError = "videoLoadError",
+
+	// 自动播放偏好
+	autoplaySettings = "autoplaySettings",
+	autoplayVideo = "autoplayVideo",
+	autoplayMusic = "autoplayMusic",
 }
 
 export default I18nKey;

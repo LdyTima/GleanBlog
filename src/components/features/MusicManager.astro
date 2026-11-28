@@ -504,42 +504,72 @@ const managerConfigStr = JSON.stringify({
         loadTrack: loadTrack
     };
 
-    // ── 自动播放：等背景视频开始后接着放音乐 ────────────────
-    if (config.autoPlay) {
-        var autoStarted = false;
-
-        function startPlaybackOnce() {
-            if (autoStarted) return;
-            if (!state.initialized) {
-                window.__fireflyMusic.init().then(function () {
-                    startPlaybackOnce();
-                });
-                return;
-            }
-            if (state.playlist.length === 0) return;
-            autoStarted = true;
-            var idx = state.currentIndex >= 0 && state.currentIndex < state.playlist.length ? state.currentIndex : 0;
-            loadTrack(idx, true);
-            // 有声自动播放被浏览器拦截时，等用户第一次交互再启动
-            setTimeout(function () {
-                if (!state.isPlaying) waitForFirstGesture();
-            }, 900);
-        }
-
-        function waitForFirstGesture() {
-            if (state.isPlaying) return;
-            var once = function () {
-                document.removeEventListener("pointerdown", once, true);
-                document.removeEventListener("keydown", once, true);
-                if (!state.isPlaying) loadTrack(state.currentIndex, true);
-            };
-            document.addEventListener("pointerdown", once, true);
-            document.addEventListener("keydown", once, true);
-        }
-
-        // 背景视频开始播放后接着放；没有视频或视频失败时用定时器兜底
-        window.addEventListener("bg-video-started", startPlaybackOnce);
-        setTimeout(startPlaybackOnce, 2600);
+    // ── 自动播放偏好（外观设置 → 偏好）─────────────────────────
+    function prefAutoplayMusic() {
+        var v = null;
+        try { v = localStorage.getItem("autoplayMusic"); } catch (e) { v = null; }
+        if (v === null) return config.autoPlay === true;
+        return v === "1";
     }
+
+    function prefAutoplayVideo() {
+        var v = null;
+        try { v = localStorage.getItem("autoplayBackgroundVideo"); } catch (e) { v = null; }
+        if (v === null) return false;
+        return v === "1";
+    }
+
+    var autoStarted = false;
+
+    function startPlaybackOnce() {
+        if (autoStarted) return;
+        if (!prefAutoplayMusic()) return;
+        if (!state.initialized) {
+            window.__fireflyMusic.init().then(function () {
+                startPlaybackOnce();
+            });
+            return;
+        }
+        if (state.playlist.length === 0) return; // 歌单为空就不播
+        autoStarted = true;
+        var idx = state.currentIndex >= 0 && state.currentIndex < state.playlist.length ? state.currentIndex : 0;
+        loadTrack(idx, true);
+        // 有声自动播放被拦截时，等用户第一次交互再启动
+        setTimeout(function () {
+            if (!state.isPlaying) waitForFirstGesture();
+        }, 900);
+    }
+
+    function waitForFirstGesture() {
+        if (state.isPlaying) return;
+        var once = function () {
+            document.removeEventListener("pointerdown", once, true);
+            document.removeEventListener("keydown", once, true);
+            if (!state.isPlaying && prefAutoplayMusic()) loadTrack(state.currentIndex, true);
+        };
+        document.addEventListener("pointerdown", once, true);
+        document.addEventListener("keydown", once, true);
+    }
+
+    // 先视频后音乐：视频开播时接上；只开音乐（没开视频）则直接开始
+    window.addEventListener("bg-video-started", function () {
+        if (prefAutoplayVideo()) startPlaybackOnce();
+    });
+    setTimeout(function () {
+        if (!prefAutoplayVideo()) startPlaybackOnce();
+    }, 900);
+    // 设了自动播放视频但视频没起来（无视频/加载失败）时兜底
+    setTimeout(startPlaybackOnce, 3000);
+
+    // 设置面板切换时即时生效
+    window.addEventListener("autoplay-pref-change", function (e) {
+        if (!e.detail) return;
+        if (e.detail.music && !state.isPlaying) {
+            autoStarted = false;
+            startPlaybackOnce();
+        } else if (!e.detail.music && state.isPlaying) {
+            togglePlay();
+        }
+    });
 })();
 </script>

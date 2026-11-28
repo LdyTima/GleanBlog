@@ -198,6 +198,42 @@ let defaultBannerCarouselEnabled = $derived(
 );
 let sakuraEnabled = $state(true);
 const defaultSakuraEnabled = getDefaultSakuraEnabled();
+
+// 自动播放偏好（外观设置 → 偏好），持久化在 localStorage
+let autoplayVideo = $state(false);
+let autoplayMusic = $state(false);
+
+function readAutoplayPref(key: string): boolean {
+	try {
+		return localStorage.getItem(key) === "1";
+	} catch {
+		return false;
+	}
+}
+
+function notifyAutoplayChange() {
+	window.dispatchEvent(
+		new CustomEvent("autoplay-pref-change", {
+			detail: { video: autoplayVideo, music: autoplayMusic },
+		}),
+	);
+}
+
+function toggleAutoplayVideo() {
+	autoplayVideo = !autoplayVideo;
+	try {
+		localStorage.setItem("autoplayBackgroundVideo", autoplayVideo ? "1" : "0");
+	} catch {}
+	notifyAutoplayChange();
+}
+
+function toggleAutoplayMusic() {
+	autoplayMusic = !autoplayMusic;
+	try {
+		localStorage.setItem("autoplayMusic", autoplayMusic ? "1" : "0");
+	} catch {}
+	notifyAutoplayChange();
+}
 let selectedWallpaperIndex: number | null = $state(null);
 let overlayOpacity = $state(getDefaultOverlayOpacity());
 const defaultOverlayOpacity = getDefaultOverlayOpacity();
@@ -832,6 +868,10 @@ onMount(() => {
 
 	// 从localStorage读取樱花特效状态
 	sakuraEnabled = getStoredSakuraEnabled();
+
+	// 从 localStorage 读取自动播放偏好
+	autoplayVideo = readAutoplayPref("autoplayBackgroundVideo");
+	autoplayMusic = readAutoplayPref("autoplayMusic");
 
 	// 从localStorage读取全屏透明设置状态
 	overlayOpacity = getStoredOverlayOpacity();
@@ -1595,6 +1635,55 @@ $effect(() => {
             </div>
         </div>
     {/if}
+
+    <!-- Autoplay Section -->
+    <div
+        class="mt-2 mb-2 mobile-settings-section"
+        class:mobile-settings-section-hidden={mobileSettingsTab !== "preferences"}
+    >
+        <div class="flex gap-2 font-bold text-lg text-neutral-900 dark:text-neutral-100 transition relative ml-3 mb-2
+            before:w-1 before:h-4 before:rounded-md before:bg-(--primary)
+            before:absolute before:-left-3 before:top-1/2 before:-translate-y-1/2"
+        >
+            {i18n(I18nKey.autoplaySettings)}
+        </div>
+        <div class="space-y-1">
+            <button
+                type="button"
+                aria-pressed={autoplayVideo}
+                class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 touch-manipulation transition-all relative overflow-hidden"
+                class:bg-(--btn-regular-bg-hover)={autoplayVideo}
+                onclick={toggleAutoplayVideo}
+            >
+                <Icon icon="material-symbols:play-circle-outline" class="text-[1.25rem] shrink-0"></Icon>
+                <span class="text-sm flex-1">{i18n(I18nKey.autoplayVideo)}</span>
+                <div class="w-10 h-5 rounded-full transition-all duration-200 relative"
+                     class:bg-(--primary)={autoplayVideo}
+                     class:bg-(--btn-regular-bg-active)={!autoplayVideo}>
+                    <div class="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
+                         class:left-0.5={!autoplayVideo}
+                         class:left-5={autoplayVideo}></div>
+                </div>
+            </button>
+            <button
+                type="button"
+                aria-pressed={autoplayMusic}
+                class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 touch-manipulation transition-all relative overflow-hidden"
+                class:bg-(--btn-regular-bg-hover)={autoplayMusic}
+                onclick={toggleAutoplayMusic}
+            >
+                <Icon icon="material-symbols:music-note-rounded" class="text-[1.25rem] shrink-0"></Icon>
+                <span class="text-sm flex-1">{i18n(I18nKey.autoplayMusic)}</span>
+                <div class="w-10 h-5 rounded-full transition-all duration-200 relative"
+                     class:bg-(--primary)={autoplayMusic}
+                     class:bg-(--btn-regular-bg-active)={!autoplayMusic}>
+                    <div class="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
+                         class:left-0.5={!autoplayMusic}
+                         class:left-5={autoplayMusic}></div>
+                </div>
+            </button>
+        </div>
+    </div>
 
     <!-- Layout Switch Section -->
     {#if allowLayoutSwitch}

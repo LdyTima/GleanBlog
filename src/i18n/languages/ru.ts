@@ -419,4 +419,8 @@ export const ru: Translation = {
 	[Key.videoPrev]: "Предыдущее видео",
 	[Key.videoNext]: "Следующее видео",
 	[Key.videoLoadError]: "Не удалось загрузить видео",
+
+	[Key.autoplaySettings]: "Автовоспроизведение",
+	[Key.autoplayVideo]: "Автовоспроизведение фонового видео",
+	[Key.autoplayMusic]: "Автовоспроизведение музыки",
 };

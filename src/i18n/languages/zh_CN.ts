@@ -405,4 +405,8 @@ export const zh_CN: Translation = {
 	[Key.videoPrev]: "上一个视频",
 	[Key.videoNext]: "下一个视频",
 	[Key.videoLoadError]: "视频加载失败",
+
+	[Key.autoplaySettings]: "自动播放",
+	[Key.autoplayVideo]: "自动播放背景视频",
+	[Key.autoplayMusic]: "自动播放音乐",
 };
