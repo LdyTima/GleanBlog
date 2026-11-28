@@ -163,6 +163,8 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 				isPlaying = false;
 				if (overlay) { overlay.classList.remove("opacity-100"); overlay.classList.add("opacity-0"); }
 				syncAttr();
+				// 整个播放结束 → 通知音乐播放器接续
+				window.dispatchEvent(new CustomEvent("bg-video-ended"));
 			}
 		}
 
@@ -179,6 +181,8 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 				if (overlay) { overlay.classList.remove("opacity-100"); overlay.classList.add("opacity-0"); }
 				syncAttr();
 				showToast();
+				// 视频起不来也通知一次，让音乐照常接续
+				window.dispatchEvent(new CustomEvent("bg-video-ended"));
 			}
 		}
 
@@ -186,11 +190,8 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 		window.addEventListener("bg-player-toggle", toggle);
 		video.addEventListener("ended", onEnded);
 		video.addEventListener("error", onError);
-		// 播放成功时重置错误计数，并广播一次「背景视频已开始」
-		video.addEventListener("playing", function () {
-			errorCount = 0;
-			window.dispatchEvent(new CustomEvent("bg-video-started"));
-		});
+		// 播放成功时重置错误计数
+		video.addEventListener("playing", function () { errorCount = 0; });
 		if (prevBtn) prevBtn.addEventListener("click", function () { switchTrack(prevIndex()); });
 		if (nextBtn) nextBtn.addEventListener("click", function () { switchTrack(pickIndex(currentIndex)); });
 
@@ -223,10 +224,18 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 			else if (!shouldPlay && isPlaying) toggle();
 		}
 
-		// 页面加载后自动开播（刷新会重新触发，Swup 切页靠 window 标记防重入）
+		// 浏览器会拦截有声自动播放，所以不在加载时直接播，
+		// 而是等用户第一次点击/按键之后再启动（每次加载各一次）
 		if (prefAutoplayVideo() && !window.__bgAutoplayStarted) {
-			window.__bgAutoplayStarted = true;
-			setTimeout(function () { applyVideoPref(true); }, 600);
+			var startOnFirstGesture = function () {
+				if (window.__bgAutoplayStarted) return;
+				window.__bgAutoplayStarted = true;
+				document.removeEventListener("pointerdown", startOnFirstGesture, true);
+				document.removeEventListener("keydown", startOnFirstGesture, true);
+				applyVideoPref(true);
+			};
+			document.addEventListener("pointerdown", startOnFirstGesture, true);
+			document.addEventListener("keydown", startOnFirstGesture, true);
 		}
 
 		// 设置面板切换时即时生效
