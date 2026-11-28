@@ -76,3 +76,7 @@ ops/
 
 # 本地工具产物
 .workbuddy/
+
+# 本地笔记（只在本地管理，不进仓库）
+src/content/posts/
+public/content-images/
