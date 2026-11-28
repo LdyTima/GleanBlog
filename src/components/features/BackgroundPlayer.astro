@@ -6,9 +6,11 @@ import { i18n } from "@/i18n/translation";
 export interface Props {
 	playerUrl: string | string[];
 	playerMode?: "order" | "random";
+	/** 进入站点后自动开始播放（每个会话只自动开始一次） */
+	autoPlay?: boolean;
 }
 
-const { playerUrl, playerMode = "order" } = Astro.props;
+const { playerUrl, playerMode = "order", autoPlay = false } = Astro.props;
 
 const urls = Array.isArray(playerUrl) ? playerUrl : [playerUrl];
 const hasMultiple = urls.length > 1;
@@ -63,7 +65,7 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 	)
 }
 
-<script is:inline define:vars={{ urls: urlsJson, playerMode, hasMultiple }}>
+<script is:inline define:vars={{ urls: urlsJson, playerMode, hasMultiple, autoPlay }}>
 	(() => {
 		if (document.documentElement.dataset.siteTheme === "pure") return;
 		var urlList = JSON.parse(urls);
@@ -184,8 +186,11 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 		window.addEventListener("bg-player-toggle", toggle);
 		video.addEventListener("ended", onEnded);
 		video.addEventListener("error", onError);
-		// 播放成功时重置错误计数
-		video.addEventListener("playing", function () { errorCount = 0; });
+		// 播放成功时重置错误计数，并广播一次「背景视频已开始」
+		video.addEventListener("playing", function () {
+			errorCount = 0;
+			window.dispatchEvent(new CustomEvent("bg-video-started"));
+		});
 		if (prevBtn) prevBtn.addEventListener("click", function () { switchTrack(prevIndex()); });
 		if (nextBtn) nextBtn.addEventListener("click", function () { switchTrack(pickIndex(currentIndex)); });
 
@@ -203,6 +208,17 @@ const tLoadError = i18n(I18nKey.videoLoadError);
 		if (!isMultiple) {
 			if (prevBtn) prevBtn.style.display = "none";
 			if (nextBtn) nextBtn.style.display = "none";
+		}
+
+		// 进入站点自动播放背景视频（每个会话只自动开始一次，避免 Swup 切页反复触发）
+		if (autoPlay) {
+			var AUTO_KEY = "bg-player-autostarted";
+			if (!sessionStorage.getItem(AUTO_KEY)) {
+				sessionStorage.setItem(AUTO_KEY, "1");
+				setTimeout(function () {
+					if (!isPlaying && video.readyState >= 0) toggle();
+				}, 600);
+			}
 		}
 
 		function cleanup() {

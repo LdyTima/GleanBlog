@@ -42,6 +42,13 @@ const hasChildren = children.length > 0;
 const drillHref = (name: string) =>
 	url(`/categories/${name.split("/").map(encodeURIComponent).join("/")}/`);
 
+// 上级目录地址（顶层目录的上级就是 /categories/）
+const parentHref =
+	segments.length > 1
+		? url(`/categories/${segments.slice(0, -1).map(encodeURIComponent).join("/")}/`)
+		: url("/categories/");
+const parentLabel = segments.length > 1 ? segments[segments.length - 2] : i18n(I18nKey.categories);
+
 // 面包屑：全部分类 / a / b / c
 // 本目录「直属」文章（不含子目录）
 const allPosts = await getSortedPostsList();
@@ -59,6 +66,7 @@ const crumbs = segments.map((seg, i) => ({
         <nav class="flex flex-wrap items-center gap-1.5 text-sm mb-3" aria-label="面包屑">
             <a
                 href={url("/categories/")}
+                data-no-swup
                 class="flex items-center gap-1 text-30 hover:text-(--primary) transition-colors"
             >
                 <Icon is:inline name="material-symbols:folder-open" class="text-base" />
@@ -69,6 +77,7 @@ const crumbs = segments.map((seg, i) => ({
                     <Icon is:inline name="material-symbols:chevron-right-rounded" class="text-base text-30" />
                     <a
                         href={crumb.href}
+                        data-no-swup
                         class="text-60 hover:text-(--primary) transition-colors truncate max-w-40"
                     >
                         {crumb.label}
@@ -76,6 +85,17 @@ const crumbs = segments.map((seg, i) => ({
                 </>
             ))}
         </nav>
+        <div class="flex items-center gap-3 flex-wrap mb-2">
+            <a
+                href={parentHref}
+                data-no-swup
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-(--primary)/10 text-(--primary) hover:bg-(--primary)/20 transition-colors"
+            >
+                <Icon is:inline name="material-symbols:arrow-back-rounded" class="text-base" />
+                返回上级
+            </a>
+            <span class="text-30 text-sm truncate">上一级：{parentLabel}</span>
+        </div>
         <div class="text-2xl font-bold text-(--primary) mb-2">
             {segments[segments.length - 1]}
         </div>

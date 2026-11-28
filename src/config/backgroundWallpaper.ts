@@ -72,6 +72,8 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		dimOpacity: 0.2,
 		// 多视频播放模式："order" 顺序循环，"random" 随机切换（仅当 playerUrl 为数组时生效）
 		playerMode: "random",
+		// 进入站点后自动播放背景视频（每个会话仅自动开始一次）
+		playerAutoplay: true,
 		// 主页横幅文字
 		homeText: {
 			// 是否启用主页横幅文字

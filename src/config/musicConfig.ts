@@ -19,6 +19,9 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	// 播放模式：'list'=列表循环, 'one'=单曲循环, 'random'=随机播放
 	playMode: "list",
 
+	// 进入站点后自动开始播放（背景视频开始播放后触发；被浏览器拦截时改为首次点击/按键启动）
+	autoPlay: true,
+
 	// 是否显启用歌词
 	showLyrics: true,
 

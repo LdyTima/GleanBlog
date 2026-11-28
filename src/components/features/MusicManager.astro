@@ -503,5 +503,43 @@ const managerConfigStr = JSON.stringify({
         playTrackByIndex: playTrackByIndex,
         loadTrack: loadTrack
     };
+
+    // ── 自动播放：等背景视频开始后接着放音乐 ────────────────
+    if (config.autoPlay) {
+        var autoStarted = false;
+
+        function startPlaybackOnce() {
+            if (autoStarted) return;
+            if (!state.initialized) {
+                window.__fireflyMusic.init().then(function () {
+                    startPlaybackOnce();
+                });
+                return;
+            }
+            if (state.playlist.length === 0) return;
+            autoStarted = true;
+            var idx = state.currentIndex >= 0 && state.currentIndex < state.playlist.length ? state.currentIndex : 0;
+            loadTrack(idx, true);
+            // 有声自动播放被浏览器拦截时，等用户第一次交互再启动
+            setTimeout(function () {
+                if (!state.isPlaying) waitForFirstGesture();
+            }, 900);
+        }
+
+        function waitForFirstGesture() {
+            if (state.isPlaying) return;
+            var once = function () {
+                document.removeEventListener("pointerdown", once, true);
+                document.removeEventListener("keydown", once, true);
+                if (!state.isPlaying) loadTrack(state.currentIndex, true);
+            };
+            document.addEventListener("pointerdown", once, true);
+            document.addEventListener("keydown", once, true);
+        }
+
+        // 背景视频开始播放后接着放；没有视频或视频失败时用定时器兜底
+        window.addEventListener("bg-video-started", startPlaybackOnce);
+        setTimeout(startPlaybackOnce, 2600);
+    }
 })();
 </script>
