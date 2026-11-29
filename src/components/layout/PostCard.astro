@@ -230,6 +230,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     hasCover ? "has-cover" : "no-cover",
     hasCover ? "post-card-full-preview" : "",
     pinned ? "pinned" : "",
+    !pinned && featured ? "featured" : "",
     isNewSystemPost ? "has-new-system-badge" : "",
     isMonthlyPost ? "has-monthly-badge" : "",
     "card-base flex flex-col-reverse w-full rounded-(--radius-large) overflow-hidden relative",
@@ -764,5 +765,81 @@ const minutes = remarkPluginFrontmatter.minutes;
 
   :global(.grid-mode) .post-card-enter-btn {
     display: flex !important;
+  }
+
+  /* ── 置顶 / 精选：金黄色轮廓背景（参照友链推荐卡样式）──────────
+     置顶额外加一道斜向「流星划过」的扫光动画 */
+  .pinned,
+  .featured {
+    --post-card-gold: #e7b83e;
+    border-color: color-mix(in srgb, var(--post-card-gold) 42%, var(--line-divider)) !important;
+    background-color: color-mix(in srgb, #fff1b8 25%, var(--card-bg)) !important;
+    box-shadow:
+      0 0.42rem 1.18rem color-mix(in srgb, #e7b83e 24%, transparent),
+      0 0 1.08rem color-mix(in srgb, #e7b83e 14%, transparent);
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .pinned:hover,
+  .featured:hover {
+    border-color: color-mix(in srgb, var(--post-card-gold) 62%, var(--line-divider)) !important;
+    background-color: color-mix(in srgb, #ffeda4 36%, var(--card-bg)) !important;
+    box-shadow:
+      0 0.58rem 1.42rem color-mix(in srgb, #e7b83e 31%, transparent),
+      0 0 1.42rem color-mix(in srgb, #e7b83e 19%, transparent);
+  }
+
+  :global(.dark) .pinned,
+  :global(.dark) .featured {
+    background-color: color-mix(in srgb, #7a5714 22%, var(--card-bg)) !important;
+    box-shadow:
+      0 0.42rem 1.18rem color-mix(in srgb, #d39b24 19%, transparent),
+      0 0 1.08rem color-mix(in srgb, #d39b24 12%, transparent);
+  }
+
+  :global(.dark) .pinned:hover,
+  :global(.dark) .featured:hover {
+    background-color: color-mix(in srgb, #8a6218 30%, var(--card-bg)) !important;
+  }
+
+  /* 流星划过：只有置顶有 */
+  .pinned::after {
+    content: "";
+    position: absolute;
+    inset: -45% -18%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      116deg,
+      transparent 31%,
+      rgba(255, 245, 210, 0.5) 46%,
+      transparent 63%
+    );
+    transform: translate(-32%) skew(-9deg);
+    opacity: 0.1;
+    will-change: transform, opacity;
+    animation: post-card-meteor 6.5s ease-in-out infinite;
+  }
+
+  @keyframes post-card-meteor {
+    0%,
+    100% {
+      transform: translate(-32%) skew(-9deg);
+      opacity: 0.08;
+    }
+    50% {
+      transform: translate(32%) skew(-9deg);
+      opacity: 0.26;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pinned::after {
+      animation: none;
+      opacity: 0.12;
+    }
   }
 </style>
