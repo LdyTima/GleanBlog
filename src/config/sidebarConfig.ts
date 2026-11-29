@@ -62,7 +62,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：每日一言
 			type: "quoteOfTheDay",
 			// 是否启用该组件
-			enable: true,
+			enable: false,
 			// 组件位置
 			position: "top",
 			// 与首页保持一致，在文章详情页也显示
@@ -136,7 +136,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：站点信息组件
 			type: "siteInfo",
 			// 是否启用该组件
-			enable: true,
+			enable: false,
 			// 组件位置
 			position: "top",
 			// 文章详情页右侧只显示目录
@@ -314,7 +314,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 组件类型：站点信息组件
 			type: "siteInfo",
 			// 是否启用该组件
-			enable: true,
+			enable: false,
 			// 文章页正文后不再堆叠侧栏卡片，保留正文与页脚的阅读空间
 			showOnPostPage: false,
 			// 组件专属配置
