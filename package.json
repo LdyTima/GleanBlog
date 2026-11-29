@@ -6,6 +6,8 @@
     "dev": "pnpm friend-colors && astro dev",
     "start": "pnpm dev",
     "check": "astro check",
+    "check:content": "node scripts/check-content.mjs",
+    "check:content:fix": "node scripts/check-content.mjs --fix",
 		"build": "node scripts/generate-icons.js && tsx scripts/generate-lqips.ts && pnpm friend-colors && astro build && tsx scripts/subset-fonts.ts && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",

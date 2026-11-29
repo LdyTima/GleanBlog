@@ -54,6 +54,8 @@ pnpm dev          # http://localhost:4321
 | `pnpm preview` | 预览生产构建 |
 | `pnpm check` | Astro 诊断（类型 + 模板） |
 | `pnpm type-check` | TypeScript 检查 |
+| `pnpm check:content` | 内容体检：图片引用、孤立图片目录、空目录、重复标题 |
+| `pnpm check:content:fix` | 内容体检并自动修复可修复的图片引用 |
 | `pnpm lint` / `pnpm format` | Biome 检查修复 / 格式化 |
 | `pnpm new-post <文件名>` | 新建文章 |
 | `pnpm post-studio` | 本地图形化写作工具（`:4323`） |
