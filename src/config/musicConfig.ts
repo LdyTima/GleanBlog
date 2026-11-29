@@ -58,6 +58,22 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 				cover: "/assets/music/cover/小小奇迹.webp",
 				lrc: "/assets/music/lrc/小小奇迹 - 鸣潮先约电台.lrc",
 			},
+
+			// ── 《新·与天齐》— 指尖笑 ──────────────────────────────
+			// 这首歌是酷狗文化的正式发行作品，音频需要你自己通过正规渠道获取
+			// （酷狗/QQ 音乐付费下载，或购买的数字专辑），不属于可自由分发的内容。
+			// 拿到 mp3 后：
+			//   1. 放到 public/assets/music/新与天齐 - 指尖笑.mp3
+			//   2. 把下面这条取消注释
+			//   3. 在 public/assets/music/lrc/新与天齐 - 指尖笑.lrc 里按时间轴填好歌词
+			// 封面已生成占位图 public/assets/music/cover/新与天齐.webp（自绘，可自行替换成官方封面）
+			// {
+			// 	name: "新·与天齐",
+			// 	artist: "指尖笑",
+			// 	url: "/assets/music/新与天齐 - 指尖笑.mp3",
+			// 	cover: "/assets/music/cover/新与天齐.webp",
+			// 	lrc: "/assets/music/lrc/新与天齐 - 指尖笑.lrc",
+			// },
 		],
 	},
 };

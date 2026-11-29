@@ -2,7 +2,7 @@ import type { ProfileConfig } from "../types/profileConfig";
 
 export const profileConfig: ProfileConfig = {
 	avatar: "/assets/avatar-512.webp",
-	name: "李东岳",
+	name: "Ldy",
 	bio: "嵌入式 / Linux 开发工程师，在国产操作系统、邮件系统、Android 驱动和智能硬件之间来回折腾。",
 	links: [
 		{
