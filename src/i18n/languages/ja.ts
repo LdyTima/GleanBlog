@@ -419,4 +419,6 @@ export const ja: Translation = {
 	[Key.autoplaySettings]: "自動再生",
 	[Key.autoplayVideo]: "背景動画を自動再生",
 	[Key.autoplayMusic]: "音楽を自動再生",
+
+	[Key.featured]: "特集",
 };

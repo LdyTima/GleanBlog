@@ -407,6 +407,9 @@ enum I18nKey {
 	autoplaySettings = "autoplaySettings",
 	autoplayVideo = "autoplayVideo",
 	autoplayMusic = "autoplayMusic",
+
+	// 文章标记
+	featured = "featured",
 }
 
 export default I18nKey;

@@ -411,4 +411,6 @@ export const zh_TW: Translation = {
 	[Key.autoplaySettings]: "自動播放",
 	[Key.autoplayVideo]: "自動播放背景影片",
 	[Key.autoplayMusic]: "自動播放音樂",
+
+	[Key.featured]: "精選",
 };

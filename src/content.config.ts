@@ -18,6 +18,7 @@ type PostData = {
 	lang: string;
 	pinned: boolean;
 	pinnedOrder?: number;
+	featured: boolean;
 	author: string;
 	sourceLink: string;
 	licenseName: string;
@@ -51,6 +52,8 @@ const postsCollection: PostsCollection = defineCollection({
 		lang: z.string().optional().default(""),
 		pinned: z.boolean().optional().default(false),
 		pinnedOrder: z.number().optional(),
+		// 精选：排在置顶之后、其它文章之前
+		featured: z.boolean().optional().default(false),
 		author: z.string().optional().default(""),
 		sourceLink: z.string().optional().default(""),
 		licenseName: z.string().optional().default(""),

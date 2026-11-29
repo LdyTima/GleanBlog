@@ -25,6 +25,7 @@ export interface Props {
 	showNoTags?: boolean;
 	customPath?: string;
 	pinned?: boolean;
+	featured?: boolean;
 	password?: boolean;
 }
 
@@ -45,6 +46,7 @@ const {
 	showNoTags = true,
 	customPath,
 	pinned,
+	featured,
 	aiPolished = true,
 } = Astro.props;
 
@@ -83,6 +85,15 @@ const useUmamiPageViews = Boolean(
       <div class="pinned-btn flex items-center gap-1 bg-(--btn-regular-bg) text-(--btn-content) rounded-md px-2 py-1.5 font-bold">
         <Icon is:inline name="material-symbols:pinboard" class="text-xl" />
         <span class="text-sm">{i18n(I18nKey.pinned)}</span>
+      </div>
+    )
+  }
+
+  {
+    !pinned && featured && (
+      <div class="featured-btn flex items-center gap-1 bg-(--primary)/12 text-(--primary) rounded-md px-2 py-1.5 font-bold">
+        <Icon is:inline name="material-symbols:star-rounded" class="text-xl" />
+        <span class="text-sm">{i18n(I18nKey.featured)}</span>
       </div>
     )
   }

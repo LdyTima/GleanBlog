@@ -423,4 +423,6 @@ export const ru: Translation = {
 	[Key.autoplaySettings]: "Автовоспроизведение",
 	[Key.autoplayVideo]: "Автовоспроизведение фонового видео",
 	[Key.autoplayMusic]: "Автовоспроизведение музыки",
+
+	[Key.featured]: "Избранное",
 };

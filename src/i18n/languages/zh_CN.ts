@@ -409,4 +409,6 @@ export const zh_CN: Translation = {
 	[Key.autoplaySettings]: "自动播放",
 	[Key.autoplayVideo]: "自动播放背景视频",
 	[Key.autoplayMusic]: "自动播放音乐",
+
+	[Key.featured]: "精选",
 };

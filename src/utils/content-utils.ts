@@ -41,17 +41,23 @@ async function getRawSortedPosts() {
 		}),
 	);
 
+	// 排序优先级：置顶（0）> 精选（1）> 其它（2）
+	const tierOf = (post: { data: { pinned?: boolean; featured?: boolean } }) =>
+		post.data.pinned ? 0 : post.data.featured ? 1 : 2;
+
 	const sorted = allBlogPosts.sort((a, b) => {
-		// 首先按置顶状态排序，置顶文章在前
-		if (a.data.pinned && !b.data.pinned) return -1;
-		if (!a.data.pinned && b.data.pinned) return 1;
-		if (a.data.pinned && b.data.pinned) {
+		const tierA = tierOf(a);
+		const tierB = tierOf(b);
+		if (tierA !== tierB) return tierA - tierB;
+
+		// 同为置顶时，按 pinnedOrder 升序（小的更靠前）
+		if (tierA === 0) {
 			const pinOrderA = a.data.pinnedOrder ?? Number.MAX_SAFE_INTEGER;
 			const pinOrderB = b.data.pinnedOrder ?? Number.MAX_SAFE_INTEGER;
 			if (pinOrderA !== pinOrderB) return pinOrderA - pinOrderB;
 		}
 
-		// 如果置顶状态相同，则按发布日期排序
+		// 同层级内按发布日期倒序
 		const dateA = new Date(a.data.published);
 		const dateB = new Date(b.data.published);
 		return dateA > dateB ? -1 : dateA < dateB ? 1 : 0;

@@ -421,4 +421,6 @@ export const en: Translation = {
 	[Key.autoplaySettings]: "Autoplay",
 	[Key.autoplayVideo]: "Autoplay background video",
 	[Key.autoplayMusic]: "Autoplay music",
+
+	[Key.featured]: "Featured",
 };
