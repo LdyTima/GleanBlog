@@ -17,7 +17,19 @@ type Tool = {
 
 const myTools: Tool[] = [];
 
-const thirdPartyTools: Tool[] = [];
+const thirdPartyTools: Tool[] = [
+	{
+		name: "Mister Download Manager",
+		description:
+			"用纯 Rust 从零编写的开源下载管理器，支持 HTTP/FTP、BitTorrent、磁力链接、m3u8 与 YouTube 等站点，可作为 IDM 的干净替代品。",
+		icon: "material-symbols:download-rounded",
+		image: "/images/tools/mister-download-manager.webp",
+		platforms: ["Windows", "macOS", "Linux"],
+		url: "https://github.com/anefzaoui/misterdownloadmanager",
+		isFree: true,
+		accent: "#f59e0b",
+	},
+];
 
 const toolSections = [
 	{
