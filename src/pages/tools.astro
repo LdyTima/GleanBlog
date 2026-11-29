@@ -13,6 +13,8 @@ type Tool = {
 	accent: string;
 	isMine?: boolean;
 	isRecommended?: boolean;
+	/** 自定义角标文案（默认按 isMine / isFree 自动推断） */
+	badge?: string;
 };
 
 const myTools: Tool[] = [];
@@ -29,12 +31,24 @@ const thirdPartyTools: Tool[] = [
 		isFree: true,
 		accent: "#f59e0b",
 	},
+	{
+		name: "Everything",
+		description:
+			"Windows 上的文件名即时搜索工具，直接读取 NTFS 主文件表建立索引，百万级文件也能秒出结果；体积小巧、常驻内存极低，支持正则与实时更新索引。",
+		icon: "material-symbols:search-rounded",
+		image: "/images/tools/everything.webp",
+		platforms: ["Windows"],
+		url: "https://www.voidtools.com/en-us/downloads/",
+		isFree: true,
+		badge: "免费软件",
+		accent: "#e67e22",
+	},
 ];
 
 const toolSections = [
 	{
 		title: "本人项目",
-		description: "我自己整理和制作的跨境电商效率工具。",
+		description: "我自己整理和制作的工具。",
 		tools: myTools,
 	},
 	{
@@ -129,7 +143,8 @@ const getPlatformIcon = (platform: string) => {
 						</span>
 					)}
 					<span class="tool-card-badge">
-						{tool.isMine ? "本人项目" : tool.isFree ? "免费开源" : "付费软件"}
+						{tool.badge ??
+							(tool.isMine ? "本人项目" : tool.isFree ? "免费开源" : "付费软件")}
 					</span>
 					<div class="tool-card-avatar" aria-hidden="true">
 						{tool.image ? (

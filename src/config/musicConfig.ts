@@ -52,19 +52,19 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	local: {
 		playlist: [
 			{
-				name: "小小奇迹",
-				artist: "鸣潮先约电台",
-				url: "/assets/music/小小奇迹 - 鸣潮先约电台.mp3",
-				cover: "/assets/music/cover/小小奇迹.webp",
-				lrc: "/assets/music/lrc/小小奇迹 - 鸣潮先约电台.lrc",
-			},
-
-			{
 				name: "新·与天齐",
 				artist: "指尖笑",
 				url: "/assets/music/新与天齐 - 指尖笑.mp3",
 				cover: "/assets/music/cover/新与天齐.webp",
 				lrc: "/assets/music/lrc/新与天齐 - 指尖笑.lrc",
+			},
+
+			{
+				name: "小小奇迹",
+				artist: "鸣潮先约电台",
+				url: "/assets/music/小小奇迹 - 鸣潮先约电台.mp3",
+				cover: "/assets/music/cover/小小奇迹.webp",
+				lrc: "/assets/music/lrc/小小奇迹 - 鸣潮先约电台.lrc",
 			},
 		],
 	},
