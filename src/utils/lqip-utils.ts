@@ -2,7 +2,19 @@
 
 import lqipData from "@constants/lqips.json";
 
-const lqips: Record<string, string> = lqipData as Record<string, string>;
+// 本地笔记图片的 LQIP 存放在单独文件（已被 .gitignore 忽略），文件缺失时自动为空
+const contentModules = import.meta.glob<Record<string, string>>(
+	"../constants/lqips.content.json",
+	{ eager: true, import: "default" },
+);
+
+const contentLqips: Record<string, string> =
+	Object.values(contentModules)[0] ?? {};
+
+const lqips: Record<string, string> = {
+	...(lqipData as Record<string, string>),
+	...contentLqips,
+};
 
 const DEFAULT_GRADIENT =
 	"linear-gradient(135deg, #d6d3d1 0%, #a8a29e 50%, #d6d3d1 100%)";

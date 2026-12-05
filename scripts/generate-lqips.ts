@@ -7,7 +7,10 @@ import path from "path";
 
 const SRC_DIR = "src";
 const PUBLIC_DIR = "public";
+// public/ 等站内资源写入提交版；src/content/ 下的笔记图片写入本地版（已被 .gitignore 忽略）
 const OUTPUT_FILE = "src/constants/lqips.json";
+const CONTENT_OUTPUT_FILE = "src/constants/lqips.content.json";
+const CONTENT_KEY_PREFIX = "src:content/";
 // 需要忽略的目录（相对于项目根目录）
 const IGNORE_DIRS = [
 	"public/favicon/**",
@@ -64,18 +67,38 @@ function filePathToKey(filePath: string): string {
 	return `src:${path.relative(SRC_DIR, filePath).replace(/\\/g, "/")}`;
 }
 
-async function main() {
-	// 读取已有的 lqips.json
-	let existingLqips: LqipMap = {};
+/** 判断某个 key 是否属于本地笔记内容（不提交到公开仓库） */
+function isContentKey(key: string): boolean {
+	return key.startsWith(CONTENT_KEY_PREFIX);
+}
+
+async function readLqipFile(file: string): Promise<LqipMap> {
 	try {
-		const content = await fs.readFile(OUTPUT_FILE, "utf-8");
-		existingLqips = JSON.parse(content);
+		const content = await fs.readFile(file, "utf-8");
+		const parsed = JSON.parse(content) as LqipMap;
 		console.log(
-			`Loaded ${Object.keys(existingLqips).length} existing entries from ${OUTPUT_FILE}`,
+			`Loaded ${Object.keys(parsed).length} existing entries from ${file}`,
 		);
+		return parsed;
 	} catch {
-		console.log(`No existing ${OUTPUT_FILE} found, will create new.`);
+		console.log(`No existing ${file} found, will create new.`);
+		return {};
 	}
+}
+
+async function writeLqipFile(file: string, data: LqipMap): Promise<void> {
+	const dir = path.dirname(file);
+	await fs.mkdir(dir, { recursive: true });
+	await fs.writeFile(file, `${JSON.stringify(data, null, 2)}\n`, "utf-8");
+	console.log(`Wrote ${Object.keys(data).length} entries to ${file}`);
+}
+
+async function main() {
+	// 读取已有的 LQIP 数据：提交版 + 本地笔记版
+	const existingLqips: LqipMap = {
+		...(await readLqipFile(OUTPUT_FILE)),
+		...(await readLqipFile(CONTENT_OUTPUT_FILE)),
+	};
 
 	const files = await glob("{src,public}/**/*.{png,jpg,jpeg,webp,avif}", {
 		ignore: IGNORE_DIRS,
@@ -128,12 +151,22 @@ async function main() {
 		}
 	}
 
-	const dir = path.dirname(OUTPUT_FILE);
-	await fs.mkdir(dir, { recursive: true });
-	await fs.writeFile(OUTPUT_FILE, JSON.stringify(lqips, null, 2), "utf-8");
+	// 拆分成两份：站内资源提交到仓库，笔记图片只留在本地
+	const publicLqips: LqipMap = {};
+	const contentLqips: LqipMap = {};
+	for (const [key, value] of Object.entries(lqips)) {
+		if (isContentKey(key)) {
+			contentLqips[key] = value;
+		} else {
+			publicLqips[key] = value;
+		}
+	}
+
+	await writeLqipFile(OUTPUT_FILE, publicLqips);
+	await writeLqipFile(CONTENT_OUTPUT_FILE, contentLqips);
 
 	console.log(
-		`\nDone! Processed ${processed}/${newFiles.length} new images. Total: ${Object.keys(lqips).length}. Output: ${OUTPUT_FILE}`,
+		`\nDone! Processed ${processed}/${newFiles.length} new images. Total: ${Object.keys(lqips).length} (public ${Object.keys(publicLqips).length} + local content ${Object.keys(contentLqips).length}).`,
 	);
 }
 
