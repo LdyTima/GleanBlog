@@ -83,10 +83,73 @@ const personalProjects: {
 	tags: string[];
 	tone: string;
 	icon: string;
-}[] = [];
+}[] = [
+	{
+		title: "方德高可信服务器操作系统",
+		description: "参与 V4.0 研发，适配 50+ 开源软件，修复 200+ CVE，开发 QT / C++ 软件中心客户端。",
+		tags: ["C/C++", "Qt", "Linux", "信创"],
+		tone: "gold",
+		icon: "material-symbols:dns",
+	},
+	{
+		title: "CentOS 迁移平台",
+		description: "开发 CentOS 7/8 一键迁移至方德 RTM3/RTM4 的自动化工具，支持多架构与图形 / 字符界面。",
+		tags: ["Python", "Koji", "迁移"],
+		tone: "blue",
+		icon: "material-symbols:terminal-rounded",
+	},
+	{
+		title: "一汽集团邮件系统",
+		description: "基于 Postfix / Dovecot / Docker 的邮件系统开发与运维，完成 ARM 适配与 8528 用户数据迁移。",
+		tags: ["Docker", "Nginx", "Redis"],
+		tone: "mint",
+		icon: "material-symbols:alternate-email-rounded",
+	},
+	{
+		title: "A99 智能 POS 机",
+		description: "负责 Android 智能 POS 的 LCD、TP、Camera 驱动兼容与内核模块、充电策略定制。",
+		tags: ["Android", "驱动", "C"],
+		tone: "violet",
+		icon: "material-symbols:smartphone",
+	},
+	{
+		title: "局域网文件升级",
+		description: "QT 实现 UDP 设备发现与多线程 TCP 批量升级，支持设备筛选与批量操作。",
+		tags: ["Qt", "TCP/UDP", "多线程"],
+		tone: "blue",
+		icon: "material-symbols:link-rounded",
+	},
+	{
+		title: "智能家居环境监测",
+		description: "STM32 + ESP8266 实现温湿度、空气质量采集与云端上报，OLED 本地显示与阈值报警。",
+		tags: ["STM32", "ESP8266", "传感器"],
+		tone: "mint",
+		icon: "material-symbols:cloud-outline",
+	},
+];
 
-const interests: string[] = [];
-const stack: string[] = [];
+const interests: string[] = [
+	"Linux 内核",
+	"国产操作系统",
+	"信创适配",
+	"驱动开发",
+	"C/C++",
+	"Qt",
+	"Docker / Koji",
+	"开源社区",
+];
+const stack: string[] = [
+	"C/C++",
+	"Python",
+	"Qt",
+	"Linux",
+	"Docker",
+	"Koji / Gerrit",
+	"Nginx / Redis",
+	"Postfix / Dovecot",
+	"STM32",
+	"Altium Designer",
+];
 const serverStatusEndpoint = serviceConfig.serverStatusUrl;
 const serverStats = [
 	{
@@ -153,7 +216,7 @@ const serverStats = [
 					<p class="profile-lead">{profileConfig.bio}</p>
 					<div class="profile-status" aria-label="当前状态">
 						<span class="profile-status__dot"></span>
-						<span>请填写自己的介绍与当前状态</span>
+						<span>Linux / 嵌入式开发 · 国产操作系统与信创软件适配</span>
 					</div>
 				</div>
 			</div>
@@ -231,7 +294,7 @@ const serverStats = [
 							</article>
 						))}
 					</div>
-					<p class="project-continuation">暂无项目，请在关于页面添加自己的项目。</p>
+					<p class="project-continuation">以上摘要来自个人简历，完整项目细节与代码仓库持续补充中。</p>
 				</section>
 
 				<section class="profile-panel card-base profile-foundation-panel" aria-labelledby="profile-foundation-title">
@@ -253,7 +316,7 @@ const serverStats = [
 						<Icon is:inline name="material-symbols:explore-rounded" aria-hidden="true" />
 						<h2 id="interests-title">正在关注</h2>
 					</header>
-					<p>请填写自己的兴趣和关注方向。</p>
+					<p>关注 Linux 内核、国产操作系统生态、信创软件适配、嵌入式驱动开发与开源社区协作。</p>
 					<div class="chip-list">
 						{interests.map((item) => <span>{item}</span>)}
 					</div>
@@ -277,7 +340,7 @@ const serverStats = [
 					</header>
 					<div class="profile-connect-list">
 						<a href={projectRepoUrl} target="_blank" rel="noopener noreferrer"><Icon is:inline name="fa7-brands:github" aria-hidden="true" /><span>GitHub</span><Icon class="profile-connect-arrow" is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" /></a>
-						<span>请在 profileConfig.ts 中添加自己的社交链接。</span>
+						<span>邮箱和微信在上方资料卡中，也欢迎通过友链和留言板交流。</span>
 
 					</div>
 				</section>
